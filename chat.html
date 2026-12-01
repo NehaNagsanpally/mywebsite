@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Neha AI Chat</title>
+<style>
+body{font-family:Arial;background:#f0f0f0;display:flex;justify-content:center}
+.box{background:white;width:400px;margin-top:30px;padding:20px;border-radius:15px}
+#chat{height:300px;overflow-y:auto;border:1px solid #ddd;padding:10px;margin-bottom:10px}
+input{width:75%;padding:10px}
+button{padding:10px;background:#ff5da2;color:white;border:none;border-radius:5px}
+</style>
+</head>
+<body>
+<div class="box">
+<h2>💬 Neha AI Chat</h2>
+<div id="chat"></div>
+<input id="msg" placeholder="Type message...">
+<button onclick="send()">Send</button>
+</div>
+<script>
+async function send(){
+  let m=document.getElementById("msg").value;
+  if(!m) return;
+  document.getElementById("chat").innerHTML+=`<p><b>You:</b> ${m}</p>`;
+  document.getElementById("msg").value="";
+  let res=await fetch("/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:m})});
+  let data=await res.json();
+  document.getElementById("chat").innerHTML+=`<p><b>AI:</b> ${data.reply}</p>`;
+}
+</script>
+</body>
+</html>
