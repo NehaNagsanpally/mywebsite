@@ -1,7 +1,7 @@
 from flask import Flask, request, jsonify
-import google.generativeai as genai, re
+import google.generativeai as genai, re, os
 
-genai.configure(api_key="AQ.Ab8RN6LnD6ovHherQ1d24fb3c5n0YwhQeZrH9Z3S2eXayUX3jw")
+genai.configure(api_key=os.environ.get("GEMINI_API_KEY")")
 model = genai.GenerativeModel("gemini-3.5-flash-lite")
 app = Flask(__name__)
 
