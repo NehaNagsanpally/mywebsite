@@ -3,7 +3,7 @@ import google.generativeai as genai, re
 
 genai.configure(api_key="AQ.Ab8RN6LnD6ovHherQ1d24fb3c5n0YwhQeZrH9Z3S2eXayUX3jw")
 model = genai.GenerativeModel("gemini-3.5-flash-lite")
-app = Flask(_name_)
+app = Flask(__name__)
 
 HTML = """<!DOCTYPE html><html><head><title>Free AI Practice - Extreme</title>
 <style>body{font-family:Arial;background:#f4f6f8;margin:0}.top{background:#0f172a;color:white;padding:20px;text-align:center}.box{max-width:850px;margin:20px auto;background:white;padding:20px;border-radius:12px}.modes button{padding:10px 14px;border:none;border-radius:20px;background:#e2e8f0;margin:3px;font-weight:bold;cursor:pointer}.modes button.active{background:#0f172a;color:white}#chat{height:350px;overflow-y:auto;border:1px solid #ddd;padding:10px;border-radius:10px;margin-top:12px}.msg{margin:8px 0;padding:10px;border-radius:10px;max-width:88%}.user{background:#dcfce7;margin-left:auto;text-align:right}.bot{background:#f1f5f9}.score{background:#fef3c7;border:2px solid #f59e0b;padding:10px;border-radius:8px;margin-top:6px;font-weight:bold;font-size:18px;text-align:center}input{width:55%;padding:10px;border-radius:8px;border:1px solid #ccc}.btn{background:#0f172a;color:white;padding:10px 14px;border-radius:8px;border:none;cursor:pointer;margin:2px}.mic{background:#dc2626}.voice{background:#2563eb}.finish{background:#16a34a}</style>
@@ -68,5 +68,5 @@ def ask():
         score = ""
     return jsonify({"reply": reply, "score": score})
 
-if _name_ == "_main_":
+if __name__ == "__main__":
     app.run(debug=True)
